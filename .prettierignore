@@ -1,0 +1,9 @@
+# .prettierignore
+build
+coverage
+node_modules
+public
+public/sw.js
+public/workbox-*.js
+public/worker-*.js
+public/fallback-*.js
