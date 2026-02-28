@@ -161,15 +161,15 @@ export default function ActionButtons({ formData, photos, complianceReady, trans
   };
 
   return (
-    <div className="space-y-4 reveal">
+    <div className="p-8 bg-slate-900 border border-slate-800 rounded-[2rem] shadow-industrial space-y-6 reveal">
       {error && (
-        <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl">
-          <p className="text-sm font-medium text-red-700 dark:text-red-400">{error}</p>
+        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl">
+          <p className="text-xs font-bold text-red-500 uppercase tracking-tight">{error}</p>
         </div>
       )}
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col gap-4">
         <button 
-          className="flex-1 bg-muted text-foreground px-8 py-4 rounded-full font-bold hover:bg-muted/80 transition-all"
+          className="w-full bg-slate-800 text-slate-300 px-8 py-5 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-slate-700 transition-all border border-slate-700"
           disabled={isSubmitting}
         >
           Save Draft
@@ -177,14 +177,14 @@ export default function ActionButtons({ formData, photos, complianceReady, trans
         <button
           onClick={handleFinalizeRecord}
           disabled={isSubmitting || !complianceReady}
-          className="flex-1 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold text-center hover:bg-primary/90 transition-all hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+          className="w-full bg-primary text-white px-8 py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-sm text-center hover:bg-orange-600 transition-all active:scale-95 shadow-lg disabled:opacity-30 disabled:cursor-not-allowed border-b-4 border-orange-700 active:border-b-0"
         >
-          {isSubmitting ? 'Finalizing...' : 'Finalize Record'}
+          {isSubmitting ? 'Syncing...' : 'Finalize Record'}
         </button>
       </div>
       {!complianceReady && (
-        <p className="text-sm text-muted-foreground text-center">
-          Complete all compliance checklist items to finalize the record
+        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-center">
+          Checklist verification required for sync
         </p>
       )}
     </div>

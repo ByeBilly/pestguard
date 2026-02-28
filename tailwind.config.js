@@ -69,13 +69,23 @@ module.exports = {
           '50%': { transform: 'translateY(-20px)' },
         },
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(21, 128, 61, 0.3)' },
-          '50%': { boxShadow: '0 0 40px rgba(21, 128, 61, 0.6)' },
+          '0%, 100%': { boxShadow: '0 0 20px rgba(249, 115, 22, 0.3)' },
+          '50%': { boxShadow: '0 0 40px rgba(249, 115, 22, 0.6)' },
+        },
+        'inner-glow': {
+          '0%, 100%': { boxShadow: 'inset 0 0 10px rgba(249, 115, 22, 0.2)' },
+          '50%': { boxShadow: 'inset 0 0 20px rgba(249, 115, 22, 0.5)' },
         },
       },
       animation: {
         float: 'float 6s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+        'inner-glow': 'inner-glow 2s ease-in-out infinite',
+      },
+      boxShadow: {
+        'industrial': '0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.2)',
+        'industrial-lg': '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+        'inner-tactile': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.4)',
       },
     },
   },

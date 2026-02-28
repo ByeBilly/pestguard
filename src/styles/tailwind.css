@@ -4,48 +4,40 @@
 
 @layer base {
   :root {
-    /* Primary Colors (Green - Nature/Pest Control) */
-    --color-primary: #15803D; /* green-700 */
-    --color-primary-foreground: #FFFFFF; /* white */
+    /* Industrial Premium Palette */
+    --color-primary: #F97316; /* Electric Safety Orange */
+    --color-primary-foreground: #FFFFFF;
     
-    /* Secondary Colors (Dark Green - Trust/Compliance) */
-    --color-secondary: #064E3B; /* green-900 */
-    --color-secondary-foreground: #FFFFFF; /* white */
+    --color-secondary: #2563EB; /* Cobalt Blue (Optional / Highlights) */
+    --color-secondary-foreground: #FFFFFF;
     
-    /* Accent Colors (Amber - Attention/Warnings) */
-    --color-accent: #F59E0B; /* amber-500 */
-    --color-accent-foreground: #000000; /* black */
+    --color-accent: #10B981; /* Precision Green */
+    --color-accent-foreground: #FFFFFF;
     
-    /* Background Colors */
-    --color-background: #FAFBFC; /* gray-50 */
-    --color-foreground: #111827; /* gray-900 */
+    /* Backgrounds: Deep Charcoal for a tool-like feel */
+    --color-background: #020617; /* Dark Slate 950 */
+    --color-foreground: #F8FAFC; /* Slate 50 */
     
-    /* Muted Colors */
-    --color-muted: #F3F4F6; /* gray-100 */
-    --color-muted-foreground: #6B7280; /* gray-500 */
+    /* Surface / Card */
+    --color-card: #0F172A; /* Slate 900 */
+    --color-card-foreground: #F8FAFC;
     
-    /* Card Colors */
-    --color-card: #FFFFFF; /* white */
-    --color-card-foreground: #111827; /* gray-900 */
+    /* Muted / Low Contrast Elements */
+    --color-muted: #1E293B; /* Slate 800 */
+    --color-muted-foreground: #94A3B8; /* Slate 400 */
     
-    /* Border & Input */
-    --color-border: #E5E7EB; /* gray-200 */
-    --color-input: #E5E7EB; /* gray-200 */
-    --color-ring: #15803D; /* green-700 */
+    /* Border & Inputs */
+    --color-border: #334155; /* Slate 700 */
+    --color-input: #1E293B;
+    --color-ring: #F97316;
     
-    /* Popover */
-    --color-popover: #FFFFFF; /* white */
-    --color-popover-foreground: #111827; /* gray-900 */
-    
-    /* Success/Warning/Error */
-    --color-success: #10B981; /* green-500 */
-    --color-success-foreground: #FFFFFF; /* white */
-    --color-warning: #F59E0B; /* amber-500 */
-    --color-warning-foreground: #000000; /* black */
-    --color-error: #EF4444; /* red-500 */
-    --color-error-foreground: #FFFFFF; /* white */
-    --color-destructive: #EF4444; /* red-500 */
-    --color-destructive-foreground: #FFFFFF; /* white */
+    /* Success/Warning/Error with high contrast */
+    --color-success: #22C55E;
+    --color-success-foreground: #FFFFFF;
+    --color-warning: #FACC15;
+    --color-warning-foreground: #000000;
+    --color-error: #EF4444;
+    --color-error-foreground: #FFFFFF;
   }
 }
 

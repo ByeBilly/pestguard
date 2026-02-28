@@ -150,47 +150,66 @@ export default function PhotoUpload({ photos, onPhotosChange, onGpsCapture }: Ph
   };
 
   return (
-    <div className="bg-card p-8 rounded-3xl shadow-lg reveal">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-foreground">Photo Documentation</h2>
-        <div className="flex items-center gap-2">
+    <div className="bg-card p-10 rounded-[2.5rem] shadow-industrial-lg border border-slate-800 reveal overflow-hidden relative">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+        <div>
+          <h2 className="text-3xl font-black uppercase tracking-tighter text-foreground mb-1">Documentation</h2>
+          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Visual Evidence & Geolocation</p>
+        </div>
+        
+        <div className={`flex items-center gap-3 px-4 py-2 rounded-full border shadow-inner-tactile transition-colors ${
+          gpsStatus.includes('captured') 
+            ? 'bg-green-500/10 border-green-500/30' 
+            : 'bg-yellow-500/10 border-yellow-500/30'
+        }`}>
           <Icon
             name={gpsStatus.includes('captured') ? 'MapPinIcon' : 'ExclamationTriangleIcon'}
-            size={16}
+            size={18}
+            variant="solid"
             className={gpsStatus.includes('captured') ? 'text-green-500' : 'text-yellow-500'}
           />
-          <span className="text-xs text-muted-foreground">{gpsStatus}</span>
+          <span className={`text-[11px] font-black uppercase tracking-tight ${
+            gpsStatus.includes('captured') ? 'text-green-500' : 'text-yellow-500'
+          }`}>{gpsStatus}</span>
         </div>
       </div>
 
-      {/* Drag and Drop Zone */}
+      {/* Industrial Drop Zone */}
       <div
         onDragEnter={handleDragEnter}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`mb-6 border-2 border-dashed rounded-2xl p-8 transition-all ${
+        className={`mb-8 border-4 border-dashed rounded-[2rem] p-10 transition-all group relative overflow-hidden ${
           isDragging
-            ? 'border-primary bg-primary/10' :'border-border hover:border-primary/50'
+            ? 'border-primary bg-primary/10 scale-[0.99]' 
+            : 'border-slate-800 bg-slate-900/40 hover:border-primary/40'
         }`}
       >
-        <div className="flex flex-col items-center justify-center gap-4">
-          <Icon name="CloudArrowUpIcon" size={48} className="text-muted-foreground" />
-          <div className="text-center">
-            <p className="text-sm font-medium text-foreground mb-1">
-              Drag and drop photos here
-            </p>
-            <p className="text-xs text-muted-foreground">or click below to browse</p>
+        <div className="flex flex-col items-center justify-center gap-6 relative z-10">
+          <div className="w-20 h-20 rounded-2xl bg-slate-800 flex items-center justify-center shadow-industrial border border-slate-700 transition-transform group-hover:scale-110">
+            <Icon name="CameraIcon" size={32} variant="solid" className="text-primary" />
           </div>
+          <div className="text-center space-y-2">
+            <p className="text-lg font-black uppercase tracking-tighter text-foreground">
+              {isUploading ? 'Syncing...' : 'Field Capture'}
+            </p>
+            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em]">Record Treatment Evidence</p>
+          </div>
+          
           <button
             onClick={handleAddPhotoClick}
             disabled={isUploading}
-            className="px-6 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-colors disabled:opacity-50"
+            className="w-full md:w-auto px-10 py-5 bg-primary text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-orange-600 transition-all active:scale-95 shadow-lg shadow-primary/20 border-b-4 border-orange-700 active:border-b-0"
           >
-            {isUploading ? 'Uploading...' : 'Browse Files'}
+            {isUploading ? 'Uploading...' : 'Launch Camera'}
           </button>
+          
           {uploadProgress && (
-            <p className="text-xs text-primary font-medium">{uploadProgress}</p>
+            <div className="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center rounded-[1.5rem] animate-in fade-in zoom-in">
+              <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+              <p className="text-xs font-black text-primary uppercase tracking-widest leading-loose">{uploadProgress}</p>
+            </div>
           )}
         </div>
       </div>
@@ -206,28 +225,34 @@ export default function PhotoUpload({ photos, onPhotosChange, onGpsCapture }: Ph
 
       {/* Photo Grid */}
       {photos.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-2 bg-slate-900/60 rounded-[1.5rem] border border-slate-800/60">
           {photos.map((photo) => (
-            <div key={photo.id} className="relative aspect-square rounded-xl overflow-hidden bg-muted group">
+            <div key={photo.id} className="relative aspect-square rounded-xl overflow-hidden bg-slate-800 group border border-slate-700 shadow-inner-tactile">
               <AppImage
                 src={photo.url}
                 alt={`Treatment site photo`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
               <button
                 onClick={() => handleRemovePhoto(photo.id)}
-                className="absolute top-2 right-2 p-1.5 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center bg-red-600 text-white rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-red-500 active:scale-90"
               >
-                <Icon name="XMarkIcon" size={16} />
+                <Icon name="TrashIcon" size={16} variant="solid" />
               </button>
+              <div className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/60 rounded text-[8px] font-black text-white uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
+                Verified
+              </div>
             </div>
           ))}
         </div>
       )}
 
-      <p className="text-xs text-muted-foreground text-center mt-4">
-        Upload photos of the treatment site, pest evidence, and application areas
-      </p>
+      {photos.length === 0 && (
+        <div className="text-center py-4">
+          <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.3em]">No Visual Assets Logged</p>
+        </div>
+      )}
     </div>
   );
 }

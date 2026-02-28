@@ -151,171 +151,123 @@ export default function ManualEntry({ recordData, transcript, gpsCoordinates, on
     setValidation((prev) => ({ ...prev, [name]: result }));
   };
 
-  const renderFieldWithValidation = (
-    field: { id: string; label: string; type: string; placeholder: string; value: string },
-    validationKey: keyof ValidationState
-  ) => {
-    const showValidation = touched[field.id];
-    const validationResult = validation[validationKey];
-
-    return (
-      <div key={field.id}>
-        <label className="block text-sm font-medium text-foreground mb-2">
-          {field.label}
-        </label>
-        <div className="relative">
-          <input
-            type={field.type}
-            name={field.id}
-            value={field.value}
-            onChange={handleInputChange}
-            onBlur={handleBlur}
-            placeholder={field.placeholder}
-            className={`w-full px-4 py-3 pr-10 bg-background border rounded-xl focus:outline-none focus:ring-2 focus:ring-ring text-foreground ${
-              showValidation
-                ? validationResult.isValid
-                  ? 'border-green-500' :'border-red-500' :'border-input'
-            }`}
-          />
-          {showValidation && (
-            <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-              {validationResult.isValid ? (
-                <CheckCircleIcon className="h-5 w-5 text-green-500" />
-              ) : (
-                <XCircleIcon className="h-5 w-5 text-red-500" />
-              )}
-            </div>
-          )}
-        </div>
-        {showValidation && !validationResult.isValid && validationResult.error && (
-          <p className="mt-1 text-sm text-red-600">{validationResult.error}</p>
-        )}
-      </div>
-    );
-  };
-
-  const fields = [
-    {
-      id: 'customer_name',
-      label: 'Customer Name',
-      type: 'text',
-      placeholder: 'John Smith',
-      value: formData.customer_name,
-    },
-    {
-      id: 'site_address',
-      label: 'Site Address',
-      type: 'text',
-      placeholder: '123 Oak Street, Springfield',
-      value: formData.site_address,
-    },
-    {
-      id: 'technician_name',
-      label: 'Technician Name',
-      type: 'text',
-      placeholder: 'Mike Rodriguez',
-      value: formData.technician_name,
-    },
-    {
-      id: 'pest_species',
-      label: 'Pest Species',
-      type: 'text',
-      placeholder: 'Termites, Carpenter Ants',
-      value: formData.pest_species,
-    },
-    {
-      id: 'treatment_chemical',
-      label: 'Treatment Chemical',
-      type: 'text',
-      placeholder: 'Termidor SC',
-      value: formData.treatment_chemical,
-    },
-    {
-      id: 'chemical_concentration',
-      label: 'Concentration',
-      type: 'text',
-      placeholder: '0.06%',
-      value: formData.chemical_concentration,
-    },
-    {
-      id: 'batch_number',
-      label: 'Batch Number',
-      type: 'text',
-      placeholder: 'BN-2026-0412',
-      value: formData.batch_number,
-    },
-    {
-      id: 'application_method',
-      label: 'Application Method',
-      type: 'text',
-      placeholder: 'Soil Treatment',
-      value: formData.application_method,
-    },
-    {
-      id: 'ppe_used',
-      label: 'PPE Used',
-      type: 'text',
-      placeholder: 'Gloves, Mask, Safety Goggles',
-      value: formData.ppe_used,
-    },
-  ];
-
   return (
-    <div className="bg-card p-8 rounded-3xl shadow-lg reveal">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-foreground">
-          Manual Entry {recordData && '(Auto-filled from Voice)'}
-        </h2>
+    <div className="bg-card p-10 rounded-[2.5rem] shadow-industrial-lg border border-slate-800 reveal">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+        <div>
+          <h2 className="text-3xl font-black uppercase tracking-tighter text-foreground mb-1">
+            Data Ledger
+          </h2>
+          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Verification & Manual Entry</p>
+        </div>
+        
         {recordData && (
-          <span className="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full">
-            Voice Data Loaded
-          </span>
+          <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full shadow-inner-tactile">
+            <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></div>
+            <span className="text-[10px] font-black text-primary uppercase tracking-widest">
+              AI Sync Active
+            </span>
+          </div>
         )}
       </div>
       
       {transcript && (
-        <div className="mb-6 p-4 bg-muted/50 rounded-xl">
-          <p className="text-xs font-medium text-muted-foreground mb-2">Transcript:</p>
-          <p className="text-sm text-foreground italic">"{transcript}"</p>
+        <div className="mb-8 p-6 bg-slate-900/60 border-l-4 border-primary rounded-r-2xl shadow-inner-tactile relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-2 opacity-5">
+            <Icon name="ChatBubbleBottomCenterTextIcon" size={48} variant="solid" />
+          </div>
+          <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <Icon name="MicrophoneIcon" size={12} variant="solid" />
+            Raw Signal Transcript
+          </p>
+          <p className="text-sm text-slate-300 italic leading-relaxed font-medium">"{transcript}"</p>
         </div>
       )}
 
-      {/* GPS Coordinates Display */}
+      {/* GPS Status Row */}
       {gpsCoordinates.lat && gpsCoordinates.lng && (
-        <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl">
-          <p className="text-xs font-medium text-green-700 dark:text-green-400 mb-2">GPS Location Captured:</p>
-          <div className="grid grid-cols-3 gap-4 text-sm">
-            <div>
-              <span className="text-muted-foreground">Latitude:</span>
-              <span className="ml-2 font-mono text-foreground">{gpsCoordinates.lat.toFixed(6)}</span>
+        <div className="mb-8 p-5 bg-slate-900/40 border border-slate-800 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center border border-green-500/20 shadow-inner-tactile">
+              <Icon name="MapPinIcon" size={20} variant="solid" className="text-green-500" />
             </div>
             <div>
-              <span className="text-muted-foreground">Longitude:</span>
-              <span className="ml-2 font-mono text-foreground">{gpsCoordinates.lng.toFixed(6)}</span>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Geolocation Locked</p>
+              <p className="text-xs font-mono text-slate-300">Precision: ±{Math.round(gpsCoordinates.accuracy || 0)}m</p>
             </div>
-            <div>
-              <span className="text-muted-foreground">Accuracy:</span>
-              <span className="ml-2 font-mono text-foreground">±{Math.round(gpsCoordinates.accuracy || 0)}m</span>
+          </div>
+          <div className="flex gap-4">
+            <div className="text-center">
+              <p className="text-[8px] font-black text-slate-600 uppercase tracking-tighter">LAT</p>
+              <p className="text-xs font-mono text-white bg-slate-800 px-2 py-1 rounded border border-slate-700">{gpsCoordinates.lat.toFixed(6)}</p>
+            </div>
+            <div className="text-center">
+              <p className="text-[8px] font-black text-slate-600 uppercase tracking-tighter">LNG</p>
+              <p className="text-xs font-mono text-white bg-slate-800 px-2 py-1 rounded border border-slate-700">{gpsCoordinates.lng.toFixed(6)}</p>
             </div>
           </div>
         </div>
       )}
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {fields?.map((field) => renderFieldWithValidation(field, field.id as keyof ValidationState))}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+        {fields?.map((field) => (
+          <div key={field.id} className="space-y-3">
+            <div className="flex justify-between items-end">
+              <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
+                {field.label}
+              </label>
+              {touched[field.id] && validation[field.id as keyof ValidationState].isValid && (
+                <span className="text-[9px] font-black text-green-500 uppercase tracking-tighter flex items-center gap-1">
+                  <Icon name="CheckIcon" size={10} variant="solid" /> Verified
+                </span>
+              )}
+            </div>
+            <div className="relative group">
+              <input
+                type={field.type}
+                name={field.id}
+                value={field.value}
+                onChange={handleInputChange}
+                onBlur={handleBlur}
+                placeholder={field.placeholder}
+                className={`w-full px-6 py-4 bg-slate-900 border-2 rounded-2xl focus:outline-none focus:ring-4 focus:ring-primary/10 text-white font-medium transition-all shadow-inner-tactile placeholder:text-slate-600 ${
+                  touched[field.id]
+                    ? validation[field.id as keyof ValidationState].isValid
+                      ? 'border-green-500/20' :'border-red-500/40 bg-red-500/5' :'border-slate-800 hover:border-slate-700'
+                }`}
+              />
+              {touched[field.id] && !validation[field.id as keyof ValidationState].isValid && (
+                <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                   <Icon name="ExclamationCircleIcon" size={18} variant="solid" className="text-red-500" />
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
-      <div className="mt-6">
-        <label className="block text-sm font-medium text-foreground mb-2">
-          Risk Assessment Notes
-        </label>
+      
+      <div className="mt-10 pt-10 border-t border-slate-800/60">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center border border-orange-500/20 shadow-inner-tactile">
+              <Icon name="ClipboardDocumentListIcon" size={16} variant="solid" className="text-primary" />
+          </div>
+          <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
+            Risk Assessment Notes
+          </label>
+        </div>
         <textarea
           name="risk_assessment_notes"
           value={formData.risk_assessment_notes}
           onChange={handleInputChange}
-          rows={4}
-          placeholder="Describe any safety concerns, environmental factors, or special considerations..."
-          className="w-full px-4 py-3 bg-background border border-input rounded-xl focus:outline-none focus:ring-2 focus:ring-ring text-foreground"
+          rows={5}
+          placeholder="Log any safety hazards, specialized equipment used, or peculiar site observations..."
+          className="w-full px-6 py-5 bg-slate-900 border-2 border-slate-800 rounded-[2rem] focus:outline-none focus:ring-4 focus:ring-primary/10 text-white font-medium shadow-inner-tactile transition-all placeholder:text-slate-600 resize-none"
         ></textarea>
+        <div className="flex justify-end mt-4">
+          <p className="text-[9px] font-black text-slate-600 uppercase tracking-[0.2em] flex items-center gap-2">
+            <Icon name="LockClosedIcon" size={10} variant="solid" /> Encrypted Vault Record
+          </p>
+        </div>
       </div>
     </div>
   );
