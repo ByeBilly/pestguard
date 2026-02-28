@@ -1,6 +1,6 @@
-'use client';
 import React, { useEffect, useState } from 'react';
 import { validateRequired, validatePestSpecies, ValidationResult } from '@/lib/utils/validation';
+import Icon from '@/components/ui/AppIcon';
 import { CheckCircleIcon, XCircleIcon } from '@heroicons/react/24/solid';
 
 interface RecordData {
@@ -150,6 +150,72 @@ export default function ManualEntry({ recordData, transcript, gpsCoordinates, on
     const result = validateField(name, value);
     setValidation((prev) => ({ ...prev, [name]: result }));
   };
+
+  const fields = [
+    {
+      id: 'customer_name',
+      label: 'Customer Name',
+      type: 'text',
+      placeholder: 'John Smith',
+      value: formData.customer_name,
+    },
+    {
+      id: 'site_address',
+      label: 'Site Address',
+      type: 'text',
+      placeholder: '123 Oak Street, Springfield',
+      value: formData.site_address,
+    },
+    {
+      id: 'technician_name',
+      label: 'Technician Name',
+      type: 'text',
+      placeholder: 'Mike Rodriguez',
+      value: formData.technician_name,
+    },
+    {
+      id: 'pest_species',
+      label: 'Pest Species',
+      type: 'text',
+      placeholder: 'Termites, Carpenter Ants',
+      value: formData.pest_species,
+    },
+    {
+      id: 'treatment_chemical',
+      label: 'Treatment Chemical',
+      type: 'text',
+      placeholder: 'Termidor SC',
+      value: formData.treatment_chemical,
+    },
+    {
+      id: 'chemical_concentration',
+      label: 'Concentration',
+      type: 'text',
+      placeholder: '0.06%',
+      value: formData.chemical_concentration,
+    },
+    {
+      id: 'batch_number',
+      label: 'Batch Number',
+      type: 'text',
+      placeholder: 'BN-2026-0412',
+      value: formData.batch_number,
+    },
+    {
+      id: 'application_method',
+      label: 'Application Method',
+      type: 'text',
+      placeholder: 'Soil Treatment',
+      value: formData.application_method,
+    },
+    {
+      id: 'ppe_used',
+      label: 'PPE Used',
+      type: 'text',
+      placeholder: 'Gloves, Mask, Safety Goggles',
+      value: formData.ppe_used,
+    },
+  ];
 
   return (
     <div className="bg-card p-10 rounded-[2.5rem] shadow-industrial-lg border border-slate-800 reveal">

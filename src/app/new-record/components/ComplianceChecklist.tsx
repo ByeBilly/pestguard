@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Icon from '@/components/ui/AppIcon';
 
 interface ComplianceChecklistProps {
   onComplianceChange: (ready: boolean) => void;
